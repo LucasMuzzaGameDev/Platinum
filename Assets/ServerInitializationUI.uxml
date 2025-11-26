@@ -1,0 +1,9 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement name="root" style="flex-grow: 1;">
+        <ui:VisualElement style="flex-grow: 1; background-color: rgba(0, 0, 0, 0.45); width: 400px; height: 200px; max-height: 100px; align-self: flex-start; justify-content: space-around; align-items: stretch; flex-direction: column; flex-wrap: wrap; align-content: center;">
+            <ui:Button text="Start Host" name="startHost" focusable="false" style="width: 100px; height: 50px;" />
+            <ui:Button text="Start Client" name="startClient" focusable="false" style="width: 100px; height: 50px;" />
+            <ui:Button text="Start Server" name="startServer" focusable="false" style="width: 100px; height: 50px;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
