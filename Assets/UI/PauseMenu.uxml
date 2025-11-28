@@ -1,0 +1,12 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement name="root" style="flex-grow: 1; width: 1920px; height: 1080px; max-width: 100%; max-height: 100%;">
+        <ui:VisualElement name="pauseMenuContainer" picking-mode="Ignore" style="flex-grow: 1; max-width: 100%; max-height: 100%; width: 1920px; height: 1080px; align-self: center; justify-content: center; align-items: center; background-color: rgba(0, 0, 0, 0.55); display: none;">
+            <ui:VisualElement name="buttonsContainer" picking-mode="Ignore" style="flex-grow: 1; width: 800px; height: 800px; max-height: 800px; justify-content: space-evenly; align-self: center; display: flex;">
+                <ui:Button text="Resume" name="resumeButton" picking-mode="Ignore" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; width: 500px; align-self: center; height: 50px; font-size: 32px;" />
+                <ui:Button text="Lobby" name="lobbyButton" picking-mode="Ignore" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; width: 500px; align-self: center; height: 50px; font-size: 32px;" />
+                <ui:Button text="Options" name="optionsButton" picking-mode="Ignore" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; width: 500px; align-self: center; height: 50px; font-size: 32px;" />
+                <ui:Button text="Main Menu" name="mainMenuButton" picking-mode="Ignore" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; width: 500px; align-self: center; height: 50px; font-size: 32px;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,3 +1,4 @@
+using System.Collections;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -5,6 +6,7 @@ using UnityEngine.UIElements;
 public class ServerInitializationUI : MonoBehaviour
 {
     [SerializeField] private UIDocument serverInitializationUIDocument;
+    [SerializeField] private PanelSettings panelSettings;
 
     private VisualElement _rootVisualElement;
 
@@ -15,7 +17,6 @@ public class ServerInitializationUI : MonoBehaviour
     private void Start()
     {
         serverInitializationUIDocument = GetComponent<UIDocument>();
-
         _rootVisualElement = serverInitializationUIDocument.rootVisualElement;
 
         _startHost = _rootVisualElement.Q<Button>("startHost");
@@ -25,5 +26,13 @@ public class ServerInitializationUI : MonoBehaviour
         _startHost.clicked += () => NetworkManager.Singleton.StartHost();
         _startClient.clicked += () => NetworkManager.Singleton.StartClient();
         _startServer.clicked += () => NetworkManager.Singleton.StartServer();
+
+        Camera clientCam = Camera.main;
+
+        if (clientCam != null)
+        {
+            panelSettings.targetTexture = null; 
+            panelSettings.targetDisplay = clientCam.targetDisplay;
+        }
     }
 }

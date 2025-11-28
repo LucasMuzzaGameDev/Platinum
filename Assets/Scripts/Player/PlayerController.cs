@@ -1,11 +1,10 @@
 using Unity.Netcode;
 using UnityEngine;
-using UnityEngine.InputSystem;
+using UnityEngine.Events;
 
 public class PlayerController : NetworkBehaviour
 {
     [Header("Inputs")]
-
     private PlayerControls playerControls;
     private Vector2 moveInput;
 
@@ -31,9 +30,11 @@ public class PlayerController : NetworkBehaviour
 
     public Transform HandTransform => handTransform;
 
+    public UnityEvent onPauseGame = new UnityEvent();
+
     public override void OnNetworkSpawn()
     {
-         if (IsOwner)
+        if (IsOwner)
         {
             playerControls = new PlayerControls();
             playerControls.Enable();
@@ -42,6 +43,7 @@ public class PlayerController : NetworkBehaviour
             playerControls.Player.Move.canceled += ctx => moveInput = Vector3.zero;
 
             playerControls.Player.Interact.performed += ctx => RequestInteractServerRpc();
+            playerControls.Player.Pause.performed += ctx => Pause();
         }
     }
 
@@ -50,6 +52,13 @@ public class PlayerController : NetworkBehaviour
         if (!IsOwner) return;
 
         if (moveInput.sqrMagnitude > 0.01f && IsOwner) MoveServerRpc(moveInput, Time.deltaTime);
+    }
+
+    private void Pause()
+    {
+        Debug.Log("Pausing!!");
+        
+        onPauseGame?.Invoke();
     }
 
     #region Server Side
